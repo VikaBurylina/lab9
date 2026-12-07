@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: #eef4fa; color: #1b1b1b; }
+main { max-width: 850px; margin: auto; padding: 1.2rem; }
+h1 { color: #174b87; }
+h2 { margin: 0 0 .5rem; font-size: 1.25rem; color: #174b87; }
+form, li { background: #fff; padding: 1rem; margin: .8rem 0; border-radius: .6rem; }
+label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+input, select, button { font: inherit; padding: .6rem; }
+input, select { width: 100%; border: 1px solid #5a6b7d; border-radius: 4px; background: #fff; }
+button { margin: .25rem .25rem .25rem 0; border: 0; border-radius: 4px; background: #174b87;
+  color: #fff; cursor: pointer; min-height: 44px; }
+button:hover { background: #0f3563; }
+button.secondary { background: #e3eaf2; color: #0f3563; }
+button.secondary:hover { background: #cfdae7; }
+button.danger { background: #a61b1b; }
+button.danger:hover { background: #7f1414; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.hint { margin: .3rem 0 .8rem; color: #3d4b5a; font-size: .9rem; }
+#message { min-height: 1.5rem; font-weight: 600; color: #174b87; }
+#message.error { color: #a61b1b; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.tools { display: grid; gap: .8rem; }
+.stats { color: #3d4b5a; font-size: .95rem; }
+ul { padding: 0; list-style: none; }
+li { display: flex; flex-direction: column; gap: .4rem; overflow-wrap: anywhere; }
+li .title { font-weight: 600; }
+li .meta { color: #3d4b5a; font-size: .9rem; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 1rem; font-size: .85rem;
+  font-weight: 600; margin-right: .5rem; }
+.badge.planned { background: #fff3cd; color: #5c4400; }
+.badge.active { background: #d6e8fb; color: #0f3563; }
+.badge.done { background: #d4edda; color: #14532d; }
+@media (min-width: 650px) {
+  form label, form input, form select { max-width: 550px; }
+  .tools { grid-template-columns: 1fr 1fr; }
+  li { flex-direction: row; justify-content: space-between; align-items: center; }
+}

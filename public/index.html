@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Облік студентських проєктів: реєстрація, особистий кабінет, CRUD, пошук і статуси виконання">
+ <title>Студентські проєкти</title>
+ <link rel="stylesheet" href="/style.css">
+</head>
+<body><main>
+ <h1>Студентські проєкти</h1>
+ <p id="message" role="status"></p>
+
+ <form id="login">
+  <h2>Вхід або реєстрація</h2>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="username" required>
+  <label for="password">Пароль</label>
+  <input id="password" name="password" type="password" autocomplete="current-password"
+    aria-describedby="pwhint" minlength="12" maxlength="128" required>
+  <p id="pwhint" class="hint">Не менше 12 символів.</p>
+  <button type="submit">Увійти</button>
+  <button type="button" id="register" class="secondary">Реєстрація</button>
+ </form>
+
+ <section id="cabinet" hidden>
+  <div class="bar">
+   <h2>Мої проєкти</h2>
+   <button id="logout" class="secondary">Вийти</button>
+  </div>
+
+  <form id="project" novalidate>
+   <label for="title">Назва проєкту</label>
+   <input id="title" name="title" autocomplete="off" aria-describedby="titlehint">
+   <p id="titlehint" class="hint">Від 5 до 80 символів.</p>
+   <label for="status">Статус виконання</label>
+   <select id="status" name="status">
+    <option value="planned">Заплановано</option>
+    <option value="active">У роботі</option>
+    <option value="done">Готово</option>
+   </select>
+   <button type="submit" id="save">Зберегти</button>
+   <button type="button" id="cancel" class="secondary">Скасувати</button>
+  </form>
+
+  <div class="tools">
+   <div>
+    <label for="search">Пошук за назвою</label>
+    <input id="search" type="search" autocomplete="off">
+   </div>
+   <div>
+    <label for="filter">Фільтр за статусом</label>
+    <select id="filter">
+     <option value="">Усі</option>
+     <option value="planned">Заплановано</option>
+     <option value="active">У роботі</option>
+     <option value="done">Готово</option>
+    </select>
+   </div>
+  </div>
+
+  <p id="stats" class="stats"></p>
+  <ul id="items"></ul>
+ </section>
+</main><script type="module" src="/app.js"></script></body>
+</html>
