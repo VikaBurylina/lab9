@@ -1,6 +1,6 @@
 // Варіант 3: «Студентські проєкти».
 // Правило валідації: назва проєкту має містити від 5 до 80 символів після trim.
-export const MIN_TITLE = 5;
+export const MIN_TITLE = 6;
 export const MAX_TITLE = 80;
 export const STATUSES = ['planned', 'active', 'done'];
 
