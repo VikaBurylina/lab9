@@ -2,7 +2,7 @@ import("./landscape.js").catch(() => document.querySelector("canvas").hidden = t
 
 const $ = id => document.getElementById(id)
 const words = {
-  brand:['Студентські проєкти','Student Projects'],
+  brand:['Студентський проєкт','Student Projects'],
   label:['Особистий простір','Personal workspace'],
   hero:['Від задуму\nдо захисту.','From idea\nto final review.'],
   passwordLabel:['Пароль','Password'],

@@ -2,8 +2,8 @@ import 'dotenv/config';
 import { openDb } from './db.js';
 import { hashPassword } from './auth.js';
 
-const EMAIL = 'demo@example.test';
-const PASSWORD = 'Demo-password-123';
+const EMAIL = process.env.DEMO_EMAIL || 'demo@example.test';
+const PASSWORD = process.env.DEMO_PASSWORD || 'Demo-password-123';
 const DEMO = [
   ['Сайт кафедри', 'done'],
   ['Телеграм-бот для розкладу', 'active'],
@@ -34,6 +34,6 @@ if (n > 0) {
 } else {
   const ins = db.prepare('INSERT INTO projects(owner_id,title,status) VALUES(?,?,?)');
   for (const [title, status] of DEMO) ins.run(user.id, title, status);
-  console.log(`Додано ${DEMO.length} проєктів. Вхід: ${EMAIL} / ${PASSWORD}`);
+  console.log(`Додано ${DEMO.length} проєктів. Вхід: ${EMAIL} / [hidden]`);
 }
 db.close();
