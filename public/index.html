@@ -1,66 +1,53 @@
 <!doctype html>
 <html lang="uk">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width,initial-scale=1">
- <meta name="description" content="Облік студентських проєктів: реєстрація, особистий кабінет, CRUD, пошук і статуси виконання">
- <title>Студентські проєкти</title>
- <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студентські проєкти</title>
+<link rel="stylesheet" href="/style.css">
 </head>
-<body><main>
- <h1>Студентські проєкти</h1>
- <p id="message" role="status"></p>
-
- <form id="login">
-  <h2>Вхід або реєстрація</h2>
-  <label for="email">Email</label>
-  <input id="email" name="email" type="email" autocomplete="username" required>
-  <label for="password">Пароль</label>
-  <input id="password" name="password" type="password" autocomplete="current-password"
-    aria-describedby="pwhint" minlength="12" maxlength="128" required>
-  <p id="pwhint" class="hint">Не менше 12 символів.</p>
-  <button type="submit">Увійти</button>
-  <button type="button" id="register" class="secondary">Реєстрація</button>
- </form>
-
- <section id="cabinet" hidden>
-  <div class="bar">
-   <h2>Мої проєкти</h2>
-   <button id="logout" class="secondary">Вийти</button>
-  </div>
-
-  <form id="project" novalidate>
-   <label for="title">Назва проєкту</label>
-   <input id="title" name="title" autocomplete="off" aria-describedby="titlehint">
-   <p id="titlehint" class="hint">Від 5 до 80 символів.</p>
-   <label for="status">Статус виконання</label>
-   <select id="status" name="status">
-    <option value="planned">Заплановано</option>
-    <option value="active">У роботі</option>
-    <option value="done">Готово</option>
-   </select>
-   <button type="submit" id="save">Зберегти</button>
-   <button type="button" id="cancel" class="secondary">Скасувати</button>
-  </form>
-
-  <div class="tools">
-   <div>
-    <label for="search">Пошук за назвою</label>
-    <input id="search" type="search" autocomplete="off">
-   </div>
-   <div>
-    <label for="filter">Фільтр за статусом</label>
-    <select id="filter">
-     <option value="">Усі</option>
-     <option value="planned">Заплановано</option>
-     <option value="active">У роботі</option>
-     <option value="done">Готово</option>
-    </select>
-   </div>
-  </div>
-
-  <p id="stats" class="stats"></p>
-  <ul id="items"></ul>
- </section>
-</main><script type="module" src="/app.js"></script></body>
-</html>
+<body>
+<header><strong><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M0 27 14 3h6L6 27zm10 0L22 7l12 20h-7l-5-9-5 9z"/></svg><span data-i="brand"></span></strong>
+<button id="lang">EN</button><button id="logout" hidden data-i="out"></button></header>
+<main>
+<div id="welcome">
+<section class="scene"><canvas aria-hidden="true"></canvas><div class="intro">
+<small data-i="label"></small>
+<h1 data-i="hero"></h1></div></section>
+<form id="login" novalidate>
+<h2 id="heading"></h2>
+<p id="subtitle"></p>
+<label for="email">Email</label>
+<input type="email" id="email" name="email" required autocomplete="username" placeholder="name@example.com">
+<label for="password" data-i="passwordLabel"></label>
+<div class="pass"><input id="password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" aria-describedby="hint"><button id="eye" type="button" data-i="show"></button></div>
+<p id="hint" data-i="hint"></p>
+<button class="primary" id="enter"></button>
+<div class="switch"><span id="prompt"></span> <button type="button" id="register"></button></div>
+</form>
+</div>
+<section id="cabinet" hidden>
+<div class="scene banner"><div><small id="account"></small><h1 data-i="mine"></h1></div>
+<div class="meter"><b id="percent"></b> <span data-i="finished"></span><progress max="100"></progress></div></div>
+<div id="stats"></div>
+<div class="workspace">
+<form id="project" novalidate>
+<h2 id="editor"></h2>
+<label for="title" data-i="name"></label>
+<input name="title" id="title" required aria-describedby="rule">
+<p id="rule" data-i="rule"></p>
+<label for="status" data-i="status"></label><select id="status" name="status"></select>
+<button class="primary" id="save"></button><button type="button" id="cancel" data-i="cancel"></button>
+</form>
+<div class="list">
+<div class="tools">
+<label><span data-i="search"></span><input id="search" type="search"></label>
+<label><span data-i="filter"></span><select id="filter"></select></label>
+<label><span data-i="sort"></span><select id="sort"><option data-i="new" value="new"></option><option data-i="old" value="old"></option><option data-i="az" value="az"></option></select></label>
+</div>
+<ul id="items"></ul>
+</div></div></section>
+<p id="message" role="status"></p>
+</main>
+<script type="module" src="/app.js"></script>
+</body></html>

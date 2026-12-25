@@ -1,5 +1,3 @@
-// Наповнює БД демонстраційними даними: 1 користувач і 12 проєктів.
-// Запуск: npm run seed
 import 'dotenv/config';
 import { openDb } from './db.js';
 import { hashPassword } from './auth.js';
