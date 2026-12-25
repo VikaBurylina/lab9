@@ -10,7 +10,6 @@ const PUBLIC_DIR = fileURLToPath(new URL('./public', import.meta.url));
 export function createApp(db, secret) {
   if (!secret || secret.length < 32) throw new Error('JWT_SECRET required');
   const app = express();
-  // upgrade-insecure-requests вимкнено, щоб сторінка працювала на http://localhost
   app.use(helmet({
     contentSecurityPolicy: {
       useDefaults: true,
@@ -59,7 +58,6 @@ export function createApp(db, secret) {
   const get = db.prepare(`SELECT ${fields} FROM projects
     WHERE id=? AND owner_id=?`);
 
-  // Повертає очищені дані або повідомлення про помилку
   function check(title, status) {
     const clean = normalizeTitle(title);
     if (!clean)

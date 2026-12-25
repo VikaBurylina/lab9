@@ -10,7 +10,6 @@ import { createApp } from '../app.js';
 const SECRET = 'test-secret-'.repeat(4);
 const PASSWORD = 'Demo-password-123';
 
-// Кожен тест працює з новою БД у пам'яті, тому тести незалежні
 function setup(t) {
   const db = openDb(':memory:');
   t.after(() => db.close());
